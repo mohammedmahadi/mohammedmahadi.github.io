@@ -408,6 +408,13 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 .deliver .card li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15px; }
 .deliver .card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--grad-primary); transform: rotate(45deg); }
 
+.capabilities { scroll-margin-top: var(--nav-h); }
+.cap-card { display: flex; flex-direction: column; }
+.cap-card p { font-size: 15px; }
+.cap-card .cap-proof { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text); font-size: 14px; }
+.cap-card .cap-proof b { display: block; font-size: 12px; font-weight: 800; color: var(--blue-deep); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.cap-note { margin-top: 24px; color: var(--muted); font-size: 15px; }
+
 .beyond { margin-top: 64px; padding: 40px; border-radius: var(--radius-lg); background: var(--lavender); position: relative; overflow: hidden; }
 .beyond::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 207, 232, .25), transparent 70%); }
 .beyond h3 { font-size: 24px; font-weight: 800; }
@@ -709,6 +716,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
     <ul class="nav-links" id="nav-links">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#career">Career</a></li>
       <li><a href="#expertise">Expertise</a></li>
@@ -890,42 +898,92 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
       </aside>
     </div>
 
-    <div class="deliver">
+    <div class="deliver capabilities" id="capabilities">
       <div class="section-head reveal" style="margin-bottom:28px">
-        <h3 class="section-title" style="font-size:clamp(24px,3vw,32px)">What I deliver</h3>
+        <span class="eyebrow">Capabilities</span>
+        <h3 class="section-title" style="font-size:clamp(24px,3vw,32px)">What I can design and deliver</h3>
+        <p class="lead">Process engineering scopes I can take on, each backed by a project I have worked on.</p>
       </div>
       <div class="grid grid-3">
-        <article class="card card-hover reveal">
-          <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
-          <h3>Process design</h3>
-          <ul>
-            <li>Basis of Design and Scope of Work</li>
-            <li>PFDs, P&amp;IDs and UFDs</li>
-            <li>Heat and material balances</li>
-            <li>Equipment and line sizing, process datasheets, material requisitions</li>
-          </ul>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">01</span>
+          <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></div>
+          <h3>Upstream production facilities: tie-ins and flowlines</h3>
+          <p>Process engineering for well and cluster tie-ins, flowline replacement and rerouting, well P&amp;IDs (ESP, gas lift, water injection, WAG, water disposal), network hydraulics, and pipeline depressurisation and blowdown.</p>
+          <p class="cap-proof"><b>Delivered on</b>ADNOC Shah–Qusahwira–Mender tie-ins; Bab Field rehabilitation (86 flowlines replaced, 147 demolished); NEB facilities upgrade, Shanayel Field.</p>
         </article>
-        <article class="card card-hover reveal">
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">02</span>
+          <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
+          <h3>Gas processing plants (FEED)</h3>
+          <p>Process deliverables for gas processing trains: pump hydraulics, line and equipment sizing, process datasheets, ESD and PSD logic, utility, chemical and catalyst summaries, water balance, PVRV, tank and drum sizing.</p>
+          <p class="cap-proof"><b>Delivered on</b>Halfaya Gas Company 150 MMSCFD train and TotalEnergies Ar Ratawi 320 MMSCFD facility, Iraq (FEED at KBR).</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">03</span>
+          <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-pump"/></svg></div>
+          <h3>Sulfur recovery facilities: pump hydraulics</h3>
+          <p>Pump hydraulic calculations and modelling for SRU and TGTU facilities in Poseidon and AFT Fathom, to Saudi Aramco SAES.</p>
+          <p class="cap-proof"><b>Delivered on</b>Saudi Aramco SACE2 Jafurah (1,500 TPD SRUs, 50,000 t sulfur storage); Berri Gas Plant sulfur facilities.</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">04</span>
+          <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-vessel"/></svg></div>
+          <h3>Storage and transshipment terminals</h3>
+          <p>Terminal process design and FEED verification: PFD and P&amp;ID review against the Basis of Design, material requisitions for process equipment, and EPC-readiness reporting.</p>
+          <p class="cap-proof"><b>Delivered on</b>Oil Products Terminal, Khalifa Port (about 550,000 m³ of gasoline, MTBE, diesel, gasoil, HFO and bunker fuels); KEZAD Khalifa Port storage and transshipment facility (ongoing).</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">05</span>
+          <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+          <h3>Aviation fuel farms and hydrant networks</h3>
+          <p>Fuel farm and hydrant system design to API: PFDs, P&amp;IDs, heat and material balance, Jet A-1 tank sizing, pump and control valve sizing, hydrant network hydraulics, and surge and water hammer analysis in AFT Impulse.</p>
+          <p class="cap-proof"><b>Delivered on</b>STH Airport fuel farm and hydrant system, Poland (Penspen).</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">06</span>
           <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
-          <h3>Simulation &amp; hydraulics</h3>
-          <ul>
-            <li>Aspen HYSYS and Aspen Plus</li>
-            <li>OLGA (steady state and transient), PIPESIM</li>
-            <li>AFT Fathom, AFT Impulse, Poseidon</li>
-            <li>PIPENET and Pipeline Studio</li>
-          </ul>
+          <h3>Pipelines and flow assurance</h3>
+          <p>Steady-state and transient multiphase flow assurance, CO₂ pipeline studies and pipeline network hydraulics in OLGA, PIPESIM and Pipeline Studio.</p>
+          <p class="cap-proof"><b>Delivered on</b>ADNOC Hail &amp; Ghasha CO₂ pipeline, onshore process plant to injection manifold (OLGA); Shah–Qusahwira–Mender network (PIPESIM).</p>
         </article>
-        <article class="card card-hover reveal">
-          <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></div>
-          <h3>Project &amp; site support</h3>
-          <ul>
-            <li>FEED verification and vendor document review</li>
-            <li>Operating, control, pigging, tie-in, isolation, vent &amp; drain philosophies</li>
-            <li>SOPs, operating instructions and process descriptions</li>
-            <li>Equipment inspection and commissioning support</li>
-          </ul>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">07</span>
+          <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+          <h3>Relief, depressurisation and safety studies</h3>
+          <p>PSV sizing and adequacy to API 520/521, relief load summaries, PSV inlet and outlet line sizing, EDP and RO adequacy, MDMT and flare impact checks, fire water hydraulics in PIPENET, and HAZOP participation.</p>
+          <p class="cap-proof"><b>Delivered on</b>ADNOC Gas Ruwais NGL Trains 3 &amp; 4 (modifications on 39 PSVs); RCE NGL Train 3 (69 EDP loops checked, 13 corrected); Ruwais LNG Trains 1–4 PSV and EDP assessment (ongoing).</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">08</span>
+          <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></div>
+          <h3>Utility and water systems</h3>
+          <p>Design and upgrade of utility systems: electrochlorination (seawater hypochlorite) units, bunkering water, irrigation pump stations, network hydraulics and pump sizing (TDH, NPSH), and temporary construction facilities.</p>
+          <p class="cap-proof"><b>Delivered on</b>ACPT2 Upper Zakum electrochlorination unit (ongoing); MOSB bunkering water system (ongoing); Borouge 4 irrigation pump stations (EPC); ADNOC NGL 5 temporary construction facility.</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">09</span>
+          <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+          <h3>Petrochemical process units</h3>
+          <p>Area process engineering for petrochemical plants: PFDs, P&amp;IDs, heat and material balances, line sizing, hydraulics, equipment sizing and process datasheets.</p>
+          <p class="cap-proof"><b>Delivered on</b>Orange-D2 phthalic anhydride and food chemicals complex, Dahej, India (area engineer, carboxylic acid plant).</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">10</span>
+          <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></div>
+          <h3>Process design packages</h3>
+          <p>Basis of Design, PFDs, P&amp;IDs, UFDs, heat and material balances, equipment and line sizing, process datasheets, material requisitions, cause and effect diagrams, alarm and trip lists, line lists and operating philosophies.</p>
+          <p class="cap-proof"><b>Delivered on</b>Across the projects above, to ADNOC AGES, Saudi Aramco SAES, TotalEnergies GS and API standards.</p>
+        </article>
+        <article class="card card-hover exp-card cap-card reveal">
+          <span class="num">11</span>
+          <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+          <h3>Project and site support</h3>
+          <p>FEED verification, vendor document review, SOPs and operating instructions, and support for equipment inspection and commissioning.</p>
+          <p class="cap-proof"><b>Delivered on</b>Khalifa Port terminal FEED verification; Borouge 4 pump vendor document review.</p>
         </article>
       </div>
+      <p class="cap-note reveal">These are process engineering scopes. On a full facility design, I work alongside the piping, mechanical, civil and E&amp;I disciplines.</p>
     </div>
 
     <!-- Beyond engineering (kept from the previous "Personal" section) -->
@@ -1418,6 +1476,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
         <h4>Explore</h4>
         <ul>
           <li><a href="#about">About</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#career">Career</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#expertise">Expertise</a></li>
