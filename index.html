@@ -533,11 +533,17 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 .pc-head.c-storage { background: linear-gradient(135deg, #5B42E0, #8E79FF); }
 .pc-head.c-petrochem { background: linear-gradient(135deg, #172033, #34456B); }
 .pc-head > * { position: relative; z-index: 1; }
+.pc-head.has-photo { min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; }
+.pc-head > .pc-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.pc-head > .pc-tint { position: absolute; inset: 0; z-index: 0; background: inherit; opacity: .62; }
+.pc-head.has-photo::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 18, 34, .05) 30%, rgba(10, 18, 34, .55) 100%); }
+.project-card:hover .pc-photo { transform: scale(1.05); }
+.pc-head.has-photo::after { z-index: 0; opacity: .12; }
 .pc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
 .pc-country { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
 .pc-status { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--text); }
 .pc-status.ongoing { background: #FFE9D9; color: #8A3B00; }
-.pc-head h3 { font-size: 19px; margin: 0; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.pc-head h3 { font-size: 19px; margin: 0; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
 .pc-body { padding: 22px 26px 26px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .pc-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14px; margin: 0; }
 .pc-meta dt { font-weight: 800; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; padding-top: 2px; }
@@ -655,6 +661,8 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
   .float-chip { font-size: 12.5px; padding: 8px 12px; }
   .form-row { grid-template-columns: 1fr; }
   .card, .t-card { padding: 22px; }
+  .card.project-card { padding: 0; }
+  .pc-head, .pc-body { padding-left: 22px; padding-right: 22px; }
   .beyond, .form-card { padding: 26px; }
   .timeline::before { left: 23px; }
   .t-item { grid-template-columns: 48px 1fr; gap: 14px; }
@@ -1613,7 +1621,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Mohammed Mahadi A. All rights reserved.</span>
+      <span>© <span id="year">2026</span> Mohammed Mahadi A. All rights reserved. Industrial photos: <a href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">Pexels</a> (illustrative).</span>
       <span>Abu Dhabi, United Arab Emirates</span>
     </div>
   </div>
@@ -1644,30 +1652,35 @@ const PROJECTS = [
   // ---- Punj Lloyd Engineering (ongoing) ----
   {
     name: "ACPT2 Upper Zakum – New Electrochlorination Unit",
+    image: "images/projects/p-16169312.jpg",
     client: "ADNOC Offshore", country: "UAE", company: "Punj Lloyd", phase: "Process design", status: "ongoing",
     categories: ["utilities"],
     involvement: ["Design of a new electrochlorination (seawater hypochlorite) unit, covering capacity, hydrogen handling and dosing."]
   },
   {
     name: "Ruwais LNG Trains 1–4 – PSV & EDP Adequacy Assessment",
+    image: "images/projects/p-10407689.jpg",
     client: "ADNOC Gas", country: "UAE", company: "Punj Lloyd", phase: "Engineering study", status: "ongoing",
     categories: ["safety"],
     involvement: ["PSV and EDP adequacy assessment."]
   },
   {
     name: "Mussafah Offshore Supply Base – Bunkering Water System",
+    image: "images/projects/p-11139595.jpg",
     client: "ADNOC Logistics & Services", country: "UAE", company: "Punj Lloyd", phase: "Utility system upgrade", status: "ongoing",
     categories: ["utilities"],
     involvement: ["Utility system upgrade for the bunkering water system at the Mussafah Offshore Supply Base (MOSB)."]
   },
   {
     name: "KEZAD Khalifa Port – Storage & Transshipment Facility",
+    image: "images/projects/p-35566202.jpg",
     client: "KEZAD Khalifa Port project", country: "UAE", company: "Punj Lloyd", phase: "Facility design", status: "ongoing",
     categories: ["storage"],
     involvement: ["Storage and transshipment facility design."]
   },
   {
     name: "ADNOC NGL 5 – Temporary Construction Facility",
+    image: "images/projects/p-697279.jpg",
     client: "ADNOC", country: "UAE", company: "Punj Lloyd", phase: "Design & engineering", status: "ongoing",
     categories: ["utilities"],
     involvement: ["Temporary construction facility design and engineering."]
@@ -1676,6 +1689,7 @@ const PROJECTS = [
   // ---- Punj Lloyd Engineering (completed) ----
   {
     name: "Ruwais NGL Trains 3 & 4 – Additional PSVs (MOC 2635)",
+    image: "images/projects/p-38343896.jpg",
     client: "ADNOC Gas", country: "UAE", company: "Punj Lloyd", phase: "Detail engineering", status: "completed",
     categories: ["safety"],
     involvement: [
@@ -1686,6 +1700,7 @@ const PROJECTS = [
   },
   {
     name: "RCE NGL Train 3 – EDP Systems Upgrade (MOC 1570) & Fire Water Hydraulics",
+    image: "images/projects/p-41742093.jpg",
     client: "ADNOC Gas", country: "UAE", company: "Punj Lloyd", phase: "Detail engineering", status: "completed",
     categories: ["safety", "utilities"],
     involvement: [
@@ -1696,6 +1711,7 @@ const PROJECTS = [
   },
   {
     name: "Borouge 4 – Irrigation Pump Stations (EPC Package 4, U&O)",
+    image: "images/projects/p-40129697.jpg",
     client: "Borouge", country: "UAE", company: "Punj Lloyd", phase: "EPC", status: "completed",
     categories: ["utilities"],
     involvement: [
@@ -1706,6 +1722,7 @@ const PROJECTS = [
   },
   {
     name: "Oil Products Storage & Transshipment Terminal, Khalifa Port",
+    image: "images/projects/p-36778676.jpg",
     client: "Energy Hub Transshipment Services", country: "UAE", company: "Punj Lloyd", phase: "FEED verification", status: "completed",
     categories: ["storage"],
     scope: "Multi-product terminal of about 550,000 m³ storage (gasoline, MTBE, diesel, gasoil, HFO and bunker fuels).",
@@ -1719,6 +1736,7 @@ const PROJECTS = [
   // ---- Penspen International ----
   {
     name: "Hail & Ghasha Development Project",
+    image: "images/projects/p-16067732.jpg",
     client: "ADNOC", country: "UAE", company: "Penspen", phase: "Detail engineering", status: "completed",
     categories: ["flow"],
     scope: "Integrated CO₂ capture and injection system for the Hail & Ghasha field development.",
@@ -1726,6 +1744,7 @@ const PROJECTS = [
   },
   {
     name: "Shah–Qusahwira–Mender (SQM) Tie-ins",
+    image: "images/projects/p-18560234.jpg",
     client: "ADNOC", country: "UAE", company: "Penspen", phase: "Detail engineering (EPC)", status: "completed",
     categories: ["flow", "safety"],
     scope: "Wellhead and flowline tie-ins for new and conversion wells to sustain and enhance oil production.",
@@ -1737,6 +1756,7 @@ const PROJECTS = [
   },
   {
     name: "Rehabilitation of BAB & ASAB Facilities",
+    image: "images/projects/p-36825977.jpg",
     client: "ADNOC", country: "UAE", company: "Penspen", phase: "Detail engineering (EPC)", status: "completed",
     categories: ["flow"],
     scope: "Flowline rerouting to relieve congestion per the Master Plan Guideline, with well tie-ins.",
@@ -1744,6 +1764,7 @@ const PROJECTS = [
   },
   {
     name: "NEB Facilities Upgrade",
+    image: "images/projects/p-15970032.jpg",
     client: "ADNOC", country: "UAE", company: "Penspen", phase: "Detail engineering", status: "completed",
     categories: ["flow"],
     scope: "Also included valve upgrades and replacement of magnetic level gauges.",
@@ -1754,6 +1775,7 @@ const PROJECTS = [
   },
   {
     name: "STH Airport – Fuel Farm & Hydrant System",
+    image: "images/projects/p-34522830.jpg",
     client: null, country: "Poland", company: "Penspen", phase: "Design (API standards)", status: "completed",
     categories: ["storage", "utilities"],
     involvement: [
@@ -1766,6 +1788,7 @@ const PROJECTS = [
   // ---- KBR (Saudi Aramco) ----
   {
     name: "SACE2 – Jafurah Phase II Utilities, Sulfur & Export Facilities",
+    image: "images/projects/p-10666081.jpg",
     client: "Saudi Aramco", country: "Saudi Arabia", company: "KBR", phase: "Detail engineering", status: "completed",
     categories: ["gas"],
     scope: "Sulfur Recovery Units of 1,500 TPD capacity and 50,000 t bulk sulfur storage.",
@@ -1773,6 +1796,7 @@ const PROJECTS = [
   },
   {
     name: "Berri Gas Plant – Sulfur Facilities Project",
+    image: "images/projects/p-38343899.jpg",
     client: "Saudi Aramco", country: "Saudi Arabia", company: "KBR", phase: "Detail engineering", status: "completed",
     categories: ["gas"],
     scope: "SRU and TGTU facilities, 1,400 LT/day combined sulfur recovery (2 × 700 LT/day trains).",
@@ -1782,6 +1806,7 @@ const PROJECTS = [
   // ---- KBR ----
   {
     name: "Halfaya Gas Processing Plant",
+    image: "images/projects/p-10407684.jpg",
     client: "Halfaya Gas Company", country: "Iraq", company: "KBR", phase: "FEED", status: "completed",
     categories: ["gas"],
     scope: "150 MMSCFD gas processing train (Phase 1) plus a second train of the same capacity in Phase 2.",
@@ -1794,6 +1819,7 @@ const PROJECTS = [
   },
   {
     name: "Ar Ratawi Central Gas Processing Facility",
+    image: "images/projects/p-40463854.jpg",
     client: "TotalEnergies", country: "Iraq", company: "KBR", phase: "FEED", status: "completed",
     categories: ["gas"],
     scope: "First gas processing train of 320 MMSCFD with utilities and feed gas and export pipelines, to TotalEnergies GS.",
@@ -1808,6 +1834,7 @@ const PROJECTS = [
   // ---- Thirumalai Chemicals ----
   {
     name: "Orange-D2 – Phthalic Anhydride & Food Chemicals Complex",
+    image: "images/projects/p-40762550.jpg",
     client: "Thirumalai Chemicals Ltd", country: "India", company: "Thirumalai Chemicals", phase: "EPC (basic & detail)", status: "completed",
     categories: ["petrochem"],
     scope: "Mega greenfield petrochemical complex at Dahej, Gujarat, using in-house technology.",
@@ -1918,10 +1945,10 @@ const PROJECTS = [
     const main = p.categories[0];
     const el = document.createElement("article");
     el.className = "card card-hover project-card";
-    const img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" style="width:100%;height:180px;object-fit:cover">' : "";
+    /* PROJECT PHOTO: set image: "images/projects/<file>.jpg" on a project; it is shown behind the coloured header */
+    const photo = p.image ? '<img class="pc-photo" src="' + esc(p.image) + '" alt="" width="960" height="540" loading="lazy"><span class="pc-tint" aria-hidden="true"></span>' : "";
     el.innerHTML =
-      img +
-      '<div class="pc-head c-' + main + '">' +
+      '<div class="pc-head c-' + main + (p.image ? " has-photo" : "") + '">' + photo +
         '<div class="pc-top">' +
           '<span class="pc-country"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-pin"/></svg>' + esc(p.country) + "</span>" +
           '<span class="pc-status ' + p.status + '">' + (p.status === "ongoing" ? "Ongoing" : "Completed") + "</span>" +
@@ -1978,14 +2005,22 @@ const PROJECTS = [
      aviation-fuel, offshore-utilities, pump-station, petrochemical-column, pipeline,
      flare-relief, design-review, process-design, simulation, hydraulics, flow-assurance,
      process-safety, equipment-sizing, documentation, feed-detail. */
-  const CARD_PHOTOS = [];
+  const CARD_PHOTOS = {
+    "gas-processing": "01_gas_processing", "wellhead": "02_wellhead_tiein", "storage-terminal": "03_storage_terminals",
+    "aviation-fuel": "04_aviation_fuel", "offshore-utilities": "05_offshore_utilities", "pump-station": "06_pump_stations",
+    "petrochemical-column": "07_petrochemical_fractionation", "pipeline": "08_gas_pipeline", "flare-relief": "09_relief_flare",
+    "design-review": "10_design_review", "process-design": "11_process_design", "simulation": "12_process_simulation",
+    "process-safety": "13_process_safety", "equipment-sizing": "14_equipment_sizing", "documentation": "15_documentation",
+    "hydraulics": "06_pump_stations", "flow-assurance": "08_gas_pipeline", "feed-detail": "11_process_design"
+  };
   $$("[data-photo]").forEach((card) => {
     const name = card.dataset.photo;
-    if (!CARD_PHOTOS.includes(name)) return;
+    if (!CARD_PHOTOS[name]) return;
     const fig = document.createElement("figure");
     fig.className = "card-photo";
     const img = document.createElement("img");
-    img.src = "images/capabilities/" + name + ".jpg";
+    img.src = "images/capabilities/" + CARD_PHOTOS[name] + ".jpg";
+    img.width = 960; img.height = 540;
     img.alt = card.querySelector("h3").textContent;
     img.loading = "lazy";
     img.onerror = () => fig.remove();
