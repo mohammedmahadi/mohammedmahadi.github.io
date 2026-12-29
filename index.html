@@ -438,6 +438,9 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
   box-shadow: var(--shadow); font-weight: 800; font-size: 15px; color: var(--blue-deep); overflow: hidden;
 }
 .t-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.t-logo.school { flex-direction: column; gap: 2px; color: var(--blue-deep); background: linear-gradient(160deg, #fff 0%, #EEF4FF 100%); }
+.t-logo.school .icon { width: 28px; height: 28px; color: var(--blue); }
+.t-logo.school span { font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 1; }
 .t-logo.has-img { background: #fff; padding: 0; }
 .t-logo.has-img.fill img { padding: 0; object-fit: cover; }
 
@@ -688,6 +691,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
   <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5M3 20h18"/><circle cx="12" cy="7.5" r=".6"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
@@ -1174,7 +1178,8 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
         </div>
 
         <div class="t-item reveal">
-          <div class="t-logo">XII</div>
+          <!-- LOGO: replace with <img src="images/logos/school-xii.png" alt="School logo"> if you get the official logo -->
+          <div class="t-logo school" style="display:flex"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg><span>XII</span></div>
           <article class="card t-card">
             <div class="t-top"><h3>Higher Secondary Education (XII)</h3><span class="chip">81.8%</span></div>
             <p class="t-org">Good Shepherd Higher Secondary School, Marthandam</p>
@@ -1183,7 +1188,8 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
         </div>
 
         <div class="t-item reveal">
-          <div class="t-logo">X</div>
+          <!-- LOGO: replace with <img src="images/logos/school-x.png" alt="School logo"> if you get the official logo -->
+          <div class="t-logo school" style="display:flex"><svg class="icon" aria-hidden="true"><use href="#i-school"/></svg><span>X</span></div>
           <article class="card t-card">
             <div class="t-top"><h3>Secondary Education (X)</h3><span class="chip">91%</span></div>
             <p class="t-org">White Memorial Matriculation School, Marthandam</p>
