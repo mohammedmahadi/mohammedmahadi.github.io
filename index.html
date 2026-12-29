@@ -554,6 +554,15 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
 .cert-card { display: flex; gap: 16px; align-items: flex-start; }
 .cert-card .icon-tile { margin: 0; width: 48px; height: 48px; flex: none; border-radius: 14px; }
+.cert-card .logo-tile {
+  width: 62px; height: 62px; flex: none; border-radius: 14px; overflow: hidden;
+  display: grid; place-items: center; padding: 6px;
+  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.cert-card .logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.cert-card .logo-tile.fill { padding: 0; border: 0; }
+.cert-card .logo-tile.fill img { width: 100%; height: 100%; object-fit: cover; }
+.cert-card .logo-tile.text { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #0047BA; }
 .cert-card h3 { font-size: 16.5px; margin-bottom: 4px; }
 .cert-card .issuer { font-weight: 700; color: var(--blue-deep); font-size: 14px; display: block; }
 .cert-card .date { font-size: 13px; color: var(--muted); font-weight: 600; display: block; }
@@ -1443,46 +1452,46 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
     <h3 class="reveal" style="font-size:24px;font-weight:800;margin-bottom:24px">Licences &amp; certifications</h3>
     <div class="grid grid-3">
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <div class="logo-tile text" role="img" aria-label="ADNOC logo">ADNOC</div>
         <div><h3>Basic H₂S Training (OPITO 9014)</h3><span class="issuer">ADNOC Technical Academy · OPITO-approved</span><span class="date">Issued Dec 2026 · Valid to Dec 2028 · No. OPITOtXKWPX3WRV</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+        <div class="logo-tile text" role="img" aria-label="ADNOC logo">ADNOC</div>
         <div><h3>Offshore Induction + ADNOC Life Saving Rules</h3><span class="issuer">ADNOC Technical Academy · HSE Contractor Academy</span><span class="date">Issued Dec 2026 · Valid to Dec 2028 · No. HSEOF171226-765367</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></div>
+        <div class="logo-tile fill"><img src="images/logos/slb.png" alt="SLB logo" width="56" height="56" loading="lazy"></div>
         <div><h3>PIPESIM Essentials</h3><span class="issuer">SLB</span><span class="date">Issued Mar 2026 · ID d1ae7192273f5f6f</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-pump"/></svg></div>
+        <div class="logo-tile"><img src="images/logos/sunrise.png" alt="Sunrise Systems logo" width="56" height="56" loading="lazy"></div>
         <div><h3>PIPENET® Transient Module – Process Applications</h3><span class="issuer">Sunrise Systems Limited</span><span class="date">Training webinar · Dec 2025</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
+        <div class="logo-tile fill"><img src="images/logos/aspentech.png" alt="Aspen Technology logo" width="56" height="56" loading="lazy"></div>
         <div><h3>Sustainability Fundamentals: Process Modeling CO₂ Capture &amp; H₂ Production</h3><span class="issuer">Aspen Technology</span><span class="date">Issued Jun 2025 · ID SUS-P105 TC 143975</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <div class="logo-tile"><img src="images/logos/edinburgh.png" alt="The University of Edinburgh logo" width="56" height="56" loading="lazy"></div>
         <div><h3>Climate Change: Carbon Capture &amp; Storage</h3><span class="issuer">The University of Edinburgh</span><span class="date">Issued Dec 2024</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg></div>
+        <div class="logo-tile fill"><img src="images/logos/aspentech.png" alt="Aspen Technology logo" width="56" height="56" loading="lazy"></div>
         <div><h3>Aspen HYSYS User Certification</h3><span class="issuer">Aspen Technology</span><span class="date">Issued Oct 2024 · ID TR 00303987</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <div class="logo-tile"><img src="images/logos/chemklub.png" alt="ChemKlub India logo" width="56" height="56" loading="lazy"></div>
         <div><h3>Simulation &amp; Modelling using Aspen HYSYS</h3><span class="issuer">ChemKlub India Pvt Ltd</span><span class="date">Issued Jul 2023 · ID CKHY230508</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+        <div class="logo-tile fill"><img src="images/logos/edx.png" alt="edX logo" width="56" height="56" loading="lazy"></div>
         <div>
           <h3>MATLAB – Quantitative Methods for Biology</h3><span class="issuer">edX</span><span class="date">Issued May 2020</span>
           <a href="https://courses.edx.org/certificates/8decb468d6f345198ded5f2aefa07d6b" target="_blank" rel="noopener noreferrer">Show credential <svg class="icon icon-sm" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only">(opens in a new tab)</span></a>
         </div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></div>
+        <div class="logo-tile"><img src="images/logos/envergy.png" alt="Envergy Projects logo" width="56" height="56" loading="lazy"></div>
         <div><h3>Chemical Engineering Internship</h3><span class="issuer">Envergy Projects Ltd., Vadodara</span><span class="date">2021 · Certificate of completion</span></div>
       </article>
     </div>
