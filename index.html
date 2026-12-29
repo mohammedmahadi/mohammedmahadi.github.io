@@ -475,6 +475,12 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
   background: var(--grad-primary); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease);
 }
 .exp-card:hover::before { transform: scaleX(1); }
+/* Card photos: shown only for slugs listed in CARD_PHOTOS (script) */
+.card-photo { margin: -28px -28px 22px; height: 170px; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: var(--grey); }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.card-hover:hover .card-photo img { transform: scale(1.05); }
+.card-photo + .num { top: 186px; }
+@media (max-width: 720px) { .card-photo { margin: -22px -22px 18px; } }
 .exp-card .num { position: absolute; top: 22px; right: 24px; font-size: 13px; font-weight: 800; color: #C5CEDF; letter-spacing: .06em; }
 .exp-card .tag-list { margin-top: 18px; }
 
@@ -926,7 +932,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
         <p class="lead">Complete process systems I can design for your project, built on facilities I have engineered for ADNOC, Saudi Aramco, TotalEnergies and Borouge.</p>
       </div>
       <div class="grid grid-3">
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="gas-processing">
           <span class="num">01</span>
           <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
           <h3>Complete gas processing units</h3>
@@ -943,7 +949,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Fuel gas, instrument air, nitrogen and chemical injection utilities</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="wellhead">
           <span class="num">02</span>
           <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></div>
           <h3>Wellhead, flowline and tie-in facilities</h3>
@@ -960,7 +966,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Pipeline depressurisation, blowdown and vent dispersion inputs</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="storage-terminal">
           <span class="num">03</span>
           <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-vessel"/></svg></div>
           <h3>Complete storage terminals and tank farms</h3>
@@ -977,7 +983,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Overfill protection and shutdown logic</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="aviation-fuel">
           <span class="num">04</span>
           <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
           <h3>Aviation fuel farms and hydrant systems</h3>
@@ -994,7 +1000,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Emergency shutdown and fuel quality sampling points</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="offshore-utilities">
           <span class="num">05</span>
           <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></div>
           <h3>Offshore utility systems and packaged skids</h3>
@@ -1010,7 +1016,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Service and potable water systems</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="pump-station">
           <span class="num">06</span>
           <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-pump"/></svg></div>
           <h3>Pump stations and water networks</h3>
@@ -1025,7 +1031,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Surge analysis for pump trips and valve closures</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="petrochemical-column">
           <span class="num">07</span>
           <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
           <h3>Petrochemical units and fractionation columns</h3>
@@ -1040,7 +1046,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Surrounding reaction, storage and utility units</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="pipeline">
           <span class="num">08</span>
           <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
           <h3>Pipelines and flow assurance</h3>
@@ -1057,7 +1063,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Network modelling of gathering and export systems</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="flare-relief">
           <span class="num">09</span>
           <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
           <h3>Relief, flare and depressurisation systems</h3>
@@ -1073,7 +1079,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
             <li>Flare header loads and flare system impact</li>
           </ul>
         </article>
-        <article class="card card-hover exp-card cap-card reveal">
+        <article class="card card-hover exp-card cap-card reveal" data-photo="design-review">
           <span class="num">10</span>
           <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
           <h3>Design review and owner's engineer</h3>
@@ -1321,56 +1327,56 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
     </div>
 
     <div class="grid grid-4">
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="process-design">
         <span class="num">01</span>
         <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-flask"/></svg></div>
         <h3>Process Design Engineering</h3>
         <p>PFDs, P&amp;IDs and UFDs for petrochemical units, refinery units, offsites, tank farms and utilities; Basis of Design and Scope of Work.</p>
         <ul class="tag-list"><li class="chip">PFD</li><li class="chip">P&amp;ID</li><li class="chip">BOD</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="simulation">
         <span class="num">02</span>
         <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
         <h3>Process Simulation</h3>
         <p>Aspen HYSYS and Aspen Plus models for gas plants, distillation systems and utilities, plus heat and material balances.</p>
         <ul class="tag-list"><li class="chip">Aspen HYSYS</li><li class="chip">Aspen Plus</li><li class="chip">H&amp;MB</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="hydraulics">
         <span class="num">03</span>
         <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-pump"/></svg></div>
         <h3>Hydraulic Engineering</h3>
         <p>Pump hydraulics (TDH, NPSH), line sizing, network hydraulics, fire water sprinkler systems, surge and water hammer analysis.</p>
         <ul class="tag-list"><li class="chip">AFT Fathom</li><li class="chip">AFT Impulse</li><li class="chip">PIPENET</li><li class="chip">Poseidon</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="flow-assurance">
         <span class="num">04</span>
         <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></div>
         <h3>Flow Assurance</h3>
         <p>Steady-state and transient multiphase analysis, including a CO₂ pipeline from onshore process plant to injection manifold, and pipeline network modelling.</p>
         <ul class="tag-list"><li class="chip">OLGA</li><li class="chip">PIPESIM</li><li class="chip">Pipeline Studio</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="process-safety">
         <span class="num">05</span>
         <div class="icon-tile t-orange"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
         <h3>Process Safety &amp; Relief Systems</h3>
         <p>PSV sizing and adequacy checks to API 520/521, relief load summaries, EDP/RO adequacy, MDMT and flare impact checks, depressurisation and blowdown.</p>
         <ul class="tag-list"><li class="chip">API 520/521</li><li class="chip">EDP / RO</li><li class="chip">HAZOP</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="equipment-sizing">
         <span class="num">06</span>
         <div class="icon-tile t-blue"><svg class="icon" aria-hidden="true"><use href="#i-vessel"/></svg></div>
         <h3>Equipment Sizing</h3>
         <p>Sizing and selection of two-phase separators, tanks, drums, pumps, control valves and utility packaged units; PVRV sizing; process datasheets.</p>
         <ul class="tag-list"><li class="chip">Separators</li><li class="chip">Tanks</li><li class="chip">Datasheets</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="documentation">
         <span class="num">07</span>
         <div class="icon-tile t-teal"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg></div>
         <h3>Engineering Documentation</h3>
         <p>Cause &amp; effect diagrams, ESD/PSD logic, alarm &amp; trip lists, line lists, SOPs, operating philosophies, material requisitions and vendor reviews.</p>
         <ul class="tag-list"><li class="chip">C&amp;E</li><li class="chip">MR</li><li class="chip">Bluebeam</li></ul>
       </article>
-      <article class="card card-hover exp-card reveal">
+      <article class="card card-hover exp-card reveal" data-photo="feed-detail">
         <span class="num">08</span>
         <div class="icon-tile t-lav"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
         <h3>FEED &amp; Detailed Engineering</h3>
@@ -1965,6 +1971,27 @@ const PROJECTS = [
     renderProjects();
   });
   renderProjects();
+
+  /* ---------- Card photos ----------
+     PHOTOS: put a photo in images/capabilities/<name>.jpg (landscape, ~1200 x 700 px)
+     and add <name> to this list. Names: gas-processing, wellhead, storage-terminal,
+     aviation-fuel, offshore-utilities, pump-station, petrochemical-column, pipeline,
+     flare-relief, design-review, process-design, simulation, hydraulics, flow-assurance,
+     process-safety, equipment-sizing, documentation, feed-detail. */
+  const CARD_PHOTOS = [];
+  $$("[data-photo]").forEach((card) => {
+    const name = card.dataset.photo;
+    if (!CARD_PHOTOS.includes(name)) return;
+    const fig = document.createElement("figure");
+    fig.className = "card-photo";
+    const img = document.createElement("img");
+    img.src = "images/capabilities/" + name + ".jpg";
+    img.alt = card.querySelector("h3").textContent;
+    img.loading = "lazy";
+    img.onerror = () => fig.remove();
+    fig.appendChild(img);
+    card.prepend(fig);
+  });
 
   /* ---------- Counters ---------- */
   const projStat = $("[data-count-projects]");
