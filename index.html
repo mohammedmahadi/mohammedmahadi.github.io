@@ -438,6 +438,9 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
   box-shadow: var(--shadow); font-weight: 800; font-size: 15px; color: var(--blue-deep); overflow: hidden;
 }
 .t-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.t-logo.has-img { background: #fff; padding: 0; }
+.t-logo.has-img.fill img { padding: 0; object-fit: cover; }
+
 .t-item.current .t-logo { box-shadow: 0 0 0 6px rgba(23, 105, 255, .14), var(--shadow); }
 .t-card { padding: 26px 28px; }
 .t-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; margin-bottom: 6px; }
@@ -562,7 +565,8 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 .cert-card .logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .cert-card .logo-tile.fill { padding: 0; border: 0; }
 .cert-card .logo-tile.fill img { width: 100%; height: 100%; object-fit: cover; }
-.cert-card .logo-tile.text { font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #0047BA; }
+.cert-card .logo-tile .fallback { display: none; color: var(--blue); }
+.cert-card .logo-tile.nologo .fallback { display: block; }
 .cert-card h3 { font-size: 16.5px; margin-bottom: 4px; }
 .cert-card .issuer { font-weight: 700; color: var(--blue-deep); font-size: 14px; display: block; }
 .cert-card .date { font-size: 13px; color: var(--muted); font-weight: 600; display: block; }
@@ -1144,7 +1148,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
       <div class="timeline">
         <div class="t-item reveal">
           <!-- LOGO: replace "MSEC" with <img src="images/logos/msec.png" alt="Mohamed Sathak Engineering College logo"> -->
-          <div class="t-logo">MSEC</div>
+          <div class="t-logo has-img"><img src="images/logos/msec.png" alt="Mohamed Sathak Engineering College logo" width="64" height="64" loading="lazy"></div>
           <article class="card t-card">
             <div class="t-top"><h3>B.Tech, Chemical Engineering</h3><span class="chip chip-blue">CGPA 8.8</span></div>
             <p class="t-org">Mohamed Sathak Engineering College, Kilakarai (Ramanathapuram) · Anna University</p>
@@ -1158,7 +1162,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
         <div class="t-item reveal">
           <!-- LOGO: replace "EPL" with <img src="images/logos/envergy.png" alt="Envergy Projects logo"> -->
-          <div class="t-logo">EPL</div>
+          <div class="t-logo has-img"><img src="images/logos/envergy.png" alt="Envergy Projects logo" width="64" height="64" loading="lazy"></div>
           <article class="card t-card">
             <div class="t-top"><h3>Chemical Engineering Intern</h3><span class="chip chip-teal">Internship</span></div>
             <p class="t-org">Envergy Projects Ltd., Vadodara (Gujarat)</p>
@@ -1228,7 +1232,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
       <div class="t-item current reveal">
         <!-- LOGO: replace "PL" with <img src="images/logos/punj-lloyd.png" alt="Punj Lloyd logo"> -->
-        <div class="t-logo">PL</div>
+        <div class="t-logo has-img"><img src="images/logos/punj-lloyd.png" alt="Punj Lloyd logo" width="64" height="64" loading="lazy"></div>
         <article class="card t-card">
           <div class="t-top"><h3>Process Engineer</h3><span class="chip chip-teal">Current</span></div>
           <p class="t-org">Punj Lloyd Engineering</p>
@@ -1245,7 +1249,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
       <div class="t-item reveal">
         <!-- LOGO: replace "PS" with <img src="images/logos/penspen.png" alt="Penspen logo"> -->
-        <div class="t-logo">PS</div>
+        <div class="t-logo has-img fill"><img src="images/logos/penspen.png" alt="Penspen logo" width="64" height="64" loading="lazy"></div>
         <article class="card t-card">
           <div class="t-top"><h3>Junior Process Engineer</h3></div>
           <p class="t-org">Penspen International</p>
@@ -1262,7 +1266,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
       <div class="t-item reveal">
         <!-- LOGO: replace "KBR" with <img src="images/logos/kbr.png" alt="KBR logo"> -->
-        <div class="t-logo">KBR</div>
+        <div class="t-logo has-img fill"><img src="images/logos/kbr.png" alt="KBR logo" width="64" height="64" loading="lazy"></div>
         <article class="card t-card">
           <div class="t-top"><h3>Associate Technical Professional – Process</h3></div>
           <p class="t-org">KBR</p>
@@ -1279,7 +1283,7 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 
       <div class="t-item reveal">
         <!-- LOGO: replace "TCL" with <img src="images/logos/thirumalai-chemicals.png" alt="Thirumalai Chemicals logo"> -->
-        <div class="t-logo">TCL</div>
+        <div class="t-logo has-img"><img src="images/logos/thirumalai.png" alt="Thirumalai Chemicals logo" width="64" height="64" loading="lazy"></div>
         <article class="card t-card">
           <div class="t-top"><h3>Process Engineer</h3></div>
           <p class="t-org">Thirumalai Chemicals Ltd (TCL)</p>
@@ -1452,11 +1456,11 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
     <h3 class="reveal" style="font-size:24px;font-weight:800;margin-bottom:24px">Licences &amp; certifications</h3>
     <div class="grid grid-3">
       <article class="card card-hover cert-card reveal">
-        <div class="logo-tile text" role="img" aria-label="ADNOC logo">ADNOC</div>
+        <!-- LOGO: upload the official ADNOC logo as images/logos/adnoc.png and it will appear here automatically --><div class="logo-tile"><img src="images/logos/adnoc.png" alt="ADNOC logo" width="62" height="62" onerror="this.parentNode.classList.add('nologo');this.remove()"><svg class="icon fallback" aria-hidden="true"><use href="#i-shield"/></svg></div>
         <div><h3>Basic H₂S Training (OPITO 9014)</h3><span class="issuer">ADNOC Technical Academy · OPITO-approved</span><span class="date">Issued Dec 2026 · Valid to Dec 2028 · No. OPITOtXKWPX3WRV</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
-        <div class="logo-tile text" role="img" aria-label="ADNOC logo">ADNOC</div>
+        <!-- LOGO: upload the official ADNOC logo as images/logos/adnoc.png and it will appear here automatically --><div class="logo-tile"><img src="images/logos/adnoc.png" alt="ADNOC logo" width="62" height="62" onerror="this.parentNode.classList.add('nologo');this.remove()"><svg class="icon fallback" aria-hidden="true"><use href="#i-shield"/></svg></div>
         <div><h3>Offshore Induction + ADNOC Life Saving Rules</h3><span class="issuer">ADNOC Technical Academy · HSE Contractor Academy</span><span class="date">Issued Dec 2026 · Valid to Dec 2028 · No. HSEOF171226-765367</span></div>
       </article>
       <article class="card card-hover cert-card reveal">
