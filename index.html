@@ -423,6 +423,13 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
 .beyond::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 207, 232, .25), transparent 70%); }
 .beyond h3 { font-size: 24px; font-weight: 800; }
 .beyond .grid { position: relative; z-index: 1; }
+.org-logos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.org-logo { height: 58px; min-width: 58px; padding: 6px 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--blue-deep); }
+.org-logo.wide { padding: 4px 10px; }
+.org-logo img { max-height: 48px; width: auto; object-fit: contain; }
+.org-logo .icon { width: 24px; height: 24px; color: var(--blue); }
+.org-logo span { font-size: 10px; font-weight: 800; letter-spacing: .05em; line-height: 1.1; text-align: center; }
+.org-logo .abbr { font-size: 12.5px; letter-spacing: .02em; background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .beyond .card { background: rgba(255, 255, 255, .85); backdrop-filter: blur(8px); }
 .beyond .meta { font-size: 13px; font-weight: 700; color: #4B2FB0; margin-bottom: 8px; display: block; }
 
@@ -1110,16 +1117,25 @@ section { position: relative; padding: 110px 0; scroll-margin-top: var(--nav-h);
       <h3>Volunteering and memberships</h3>
       <div class="grid grid-3">
         <article class="card">
+          <!-- LOGO: replace this tile with <div class="org-logo"><img src="images/logos/inspire.png" alt="INSPIRE programme logo"></div> -->
+          <div class="org-logos"><div class="org-logo" role="img" aria-label="INSPIRE programme"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><span>INSPIRE</span></div></div>
           <span class="meta">Volunteer · 2019</span>
           <h3>Coordinator, INSPIRE programme</h3>
           <p>Ministry of Human Resource Development (India) programme for school students. Demonstrated equipment in the Chemical Engineering mechanical operations laboratory.</p>
         </article>
         <article class="card">
+          <div class="org-logos"><div class="org-logo wide"><img src="images/logos/hamari-pahchan.png" alt="Hamari Pahchan NGO logo" width="114" height="94" loading="lazy"></div></div>
           <span class="meta">Volunteer · Apr – May 2020</span>
           <h3>Digital Marketing Executive, Hamari Pahchan NGO</h3>
           <p>Supported fundraising and donor relationships for a non-profit that distributes free sanitary pads to rural women.</p>
         </article>
         <article class="card">
+          <!-- LOGO: replace a text tile with <div class="org-logo"><img src="images/logos/iste.png" alt="ISTE logo"></div> (likewise iei.png, ecell-iitb.png) -->
+          <div class="org-logos">
+            <div class="org-logo" role="img" aria-label="Indian Society for Technical Education"><span class="abbr">ISTE</span></div>
+            <div class="org-logo" role="img" aria-label="Institution of Engineers (India) Students' Chapter"><span class="abbr">IEI</span></div>
+            <div class="org-logo" role="img" aria-label="Entrepreneurship Cell, IIT Bombay"><span class="abbr">E-Cell<br>IITB</span></div>
+          </div>
           <span class="meta">Student memberships</span>
           <h3>Professional societies</h3>
           <p>Member of ISTE (Indian Society for Technical Education), the IEI Students' Chapter and the Entrepreneurship Cell, IIT Bombay.</p>
